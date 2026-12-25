@@ -25,14 +25,20 @@ export function HeroSection({ visual }: { visual?: ReactNode }) {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/report"
+                href="/check"
                 className="inline-flex min-h-11 items-center rounded-[2px] bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-[var(--paper)] transition-colors hover:bg-[var(--deep-green)]"
+              >
+                Check a location
+              </Link>
+              <Link
+                href="/report"
+                className="inline-flex min-h-11 items-center rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper-elevated)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--paper-recessed)]"
               >
                 Open sample report
               </Link>
               <a
                 href="#peel-story"
-                className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper-elevated)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--paper-recessed)]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--paper-recessed)]"
               >
                 <span>Peel the brochure</span>
                 <span aria-hidden="true">↓</span>
