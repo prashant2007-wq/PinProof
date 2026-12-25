@@ -157,10 +157,17 @@ export function CheckLocationView() {
   }, []);
 
   useEffect(() => {
-    loadOverpass(coords.lat, coords.lng, radius);
-    loadElevation(coords.lat, coords.lng);
-    loadRainfall(coords.lat, coords.lng);
-    loadAirQuality(coords.lat, coords.lng);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      void loadOverpass(coords.lat, coords.lng, radius);
+      void loadElevation(coords.lat, coords.lng);
+      void loadRainfall(coords.lat, coords.lng);
+      void loadAirQuality(coords.lat, coords.lng);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [
     coords.lat,
     coords.lng,

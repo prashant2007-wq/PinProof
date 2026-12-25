@@ -29,7 +29,10 @@ export function LeafletPinMap({
   const circleRef = useRef<L.Circle | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelectCoords);
-  onSelectRef.current = onSelectCoords;
+
+  useEffect(() => {
+    onSelectRef.current = onSelectCoords;
+  }, [onSelectCoords]);
 
   useEffect(() => {
     let active = true;
