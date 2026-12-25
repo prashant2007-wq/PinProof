@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://pinproof.example";
-  const routes = ["", "/report", "/compare", "/method", "/contribute", "/about"];
+  const routes = ["", "/check", "/report", "/compare", "/method", "/contribute", "/about"];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
