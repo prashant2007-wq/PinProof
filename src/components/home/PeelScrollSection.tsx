@@ -119,7 +119,7 @@ export function PeelScrollSection() {
 
           {/* Right Column: Pinned Desktop Isometric Scene (lg+) */}
           <div className="hidden lg:col-span-7 lg:block">
-            <div className="sticky top-28 rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper-elevated)] p-5">
+            <div className="sticky top-32 rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper-elevated)] p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[var(--rule)] pb-3">
                 <div>
                   <p className="font-mono text-xs font-semibold text-[var(--deep-green)] uppercase">
