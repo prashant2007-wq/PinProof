@@ -154,46 +154,73 @@ Measured on production build (`npm run build && npm run start`) for `http://loca
 ## Project Structure
 
 ```text
-src/
-├── app/
-│   ├── about/page.tsx          # Problem, 4-stage roadmap, landscape
-│   ├── check/page.tsx          # Live OpenStreetMap + Open-Meteo checker
-│   ├── compare/page.tsx        # 3-home side-by-side comparison
-│   ├── contribute/page.tsx     # Demo-only resident report form
-│   ├── method/page.tsx         # Rating rules, 3-report threshold, limits
-│   ├── report/page.tsx         # Interactive sample report
-│   ├── globals.css             # Tokens, focus rings, print & reduced-motion
-│   ├── layout.tsx              # RootLayout, fonts, skip link, header/footer
-│   ├── not-found.tsx           # Custom 404 page
-│   ├── opengraph-image.tsx     # Dynamic social share card
-│   ├── page.tsx                # Home scroll story
-│   ├── robots.ts               # Robots policy
-│   └── sitemap.ts              # Sitemap routes
-├── components/
-│   ├── check/                  # LeafletPinMap, CostCalculator, CheckLocationView
-│   ├── compare/                # MiniTopicGraphic
-│   ├── contribute/             # ContributeForm
-│   ├── graphics/               # IsometricScene, HeroNeighbourhood
-│   ├── home/                   # Hero, BrochureVsReality, PeelScroll, SevenQuestions, etc.
-│   ├── report/                 # FictionalPinMap, ConfidenceDots, InteractiveReportView
-│   ├── EditorialGrid.tsx       # 4 / 8 / 12 column layout primitives
-│   ├── RatingBadge.tsx         # Icon + text + hatched Unknown badge
-│   ├── SampleDataBanner.tsx    # Persistent prototype & sample data notice
-│   ├── SiteFooter.tsx
-│   └── SiteHeader.tsx
-├── data/
-│   ├── homeContent.ts          # Home copy & verified external example links
-│   ├── peelLayers.ts           # 8-layer peel definitions
-│   └── sampleHomes.ts          # Fictional Sample Homes A, B, C
-├── lib/
-│   ├── checkServices.ts        # Nominatim, Overpass, Open-Meteo clients + cache
-│   ├── fonts.ts                # Fraunces, Inter, IBM Plex Mono loaders
-│   └── navigation.ts           # Primary navigation items
-├── styles/
-│   └── textures.css            # Paper grain, contour lines, unknown hatch
-└── types/
-    ├── check.ts                # Live checker types
-    └── pinproof.ts             # Report & rating types
+PinProof/
+├── AGENTS.md
+├── eslint.config.mjs
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+├── README.md
+└── src/
+    ├── app/
+    │   ├── about/page.tsx                  # Problem, 4-stage roadmap, landscape
+    │   ├── check/page.tsx                  # Live OpenStreetMap + Open-Meteo checker
+    │   ├── compare/page.tsx                # 3-home side-by-side comparison
+    │   ├── contribute/page.tsx             # Demo-only resident report form
+    │   ├── method/page.tsx                 # Rating rules, 3-report threshold, limits
+    │   ├── report/page.tsx                 # Interactive sample report
+    │   ├── favicon.ico
+    │   ├── globals.css                     # Tokens, focus rings, print & reduced-motion
+    │   ├── layout.tsx                      # RootLayout, fonts, skip link, header/footer
+    │   ├── not-found.tsx                   # Custom 404 page
+    │   ├── opengraph-image.tsx             # Dynamic social share card
+    │   ├── page.tsx                        # Home scroll story
+    │   ├── robots.ts                       # Robots policy
+    │   └── sitemap.ts                      # Sitemap routes
+    ├── components/
+    │   ├── check/
+    │   │   ├── CheckLocationView.tsx       # Search, live API cards, unknowns, compare, checklist
+    │   │   ├── CostCalculator.tsx          # Monthly & 5-year cost calculator (empty start)
+    │   │   └── LeafletPinMap.tsx           # Leaflet + OSM map, draggable pin, radius, layers
+    │   ├── compare/
+    │   │   └── MiniTopicGraphic.tsx        # Small-multiple SVG graphics per topic
+    │   ├── contribute/
+    │   │   └── ContributeForm.tsx          # Client-side demo form + 0-of-3 meter
+    │   ├── graphics/
+    │   │   ├── HeroNeighbourhood.tsx       # Pointer tilt wrapper + Brochure/Monsoon toggle
+    │   │   └── IsometricScene.tsx          # Architectural 8-layer isometric SVG block
+    │   ├── home/
+    │   │   ├── BrochureVsReality.tsx       # Brochure claims vs. 7 questions contrast
+    │   │   ├── HeroSection.tsx             # Hero headline, CTAs, and graphic slot
+    │   │   ├── HowItWorksSection.tsx       # 8-step process
+    │   │   ├── PeelScrollSection.tsx       # Pinned desktop peel + mobile stacked scenes
+    │   │   ├── PrinciplesCtaSection.tsx    # Principles & ₹499 untested model
+    │   │   ├── SamplePreviewSection.tsx    # 4-rating preview cards
+    │   │   ├── SevenQuestionsSection.tsx   # Full 7-question table (risk/evidence/limit)
+    │   │   └── WhyItPersistsSection.tsx    # "Our analysis" + verified external examples
+    │   ├── report/
+    │   │   ├── ConfidenceDots.tsx          # 5-dot independent report confidence meter
+    │   │   ├── FictionalPinMap.tsx         # Drawn schematic pin map for Sample Homes A, B, C
+    │   │   └── InteractiveReportView.tsx   # Expandable rows, evidence thread, print checklist
+    │   ├── EditorialGrid.tsx               # 4 / 8 / 12 column layout primitives
+    │   ├── PageShell.tsx                   # Shared route shell helper
+    │   ├── RatingBadge.tsx                 # Icon + text + hatched Unknown badge
+    │   ├── SampleDataBanner.tsx            # Persistent prototype & sample data notice
+    │   ├── SiteFooter.tsx                  # Footer with prototype scope & principles
+    │   └── SiteHeader.tsx                  # Sticky header & accessible mobile menu
+    ├── data/
+    │   ├── homeContent.ts                  # Home copy & verified external example links
+    │   ├── peelLayers.ts                   # 8-layer peel definitions
+    │   └── sampleHomes.ts                  # Fictional Sample Homes A, B, C
+    ├── lib/
+    │   ├── checkServices.ts                # Nominatim, Overpass, Open-Meteo clients + cache
+    │   ├── fonts.ts                        # Fraunces, Inter, IBM Plex Mono loaders
+    │   └── navigation.ts                   # Primary navigation items
+    ├── styles/
+    │   └── textures.css                    # Paper grain, contour lines, unknown hatch
+    └── types/
+        ├── check.ts                        # Live checker types
+        └── pinproof.ts                     # Report & rating types
 ```
 
 ---
