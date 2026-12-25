@@ -2,13 +2,14 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 
 export const fraunces = Fraunces({
   subsets: ["latin"],
+  weight: ["500", "600"],
   variable: "--font-fraunces",
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
 export const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
