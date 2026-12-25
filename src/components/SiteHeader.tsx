@@ -13,10 +13,6 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -125,6 +121,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
                     className={`inline-flex min-h-10 w-full items-center justify-between gap-2 rounded-[2px] px-3 py-1.5 text-sm font-medium transition-colors md:w-auto ${
                       isCurrent
                         ? "border-l-2 border-[var(--signal-orange)] bg-[var(--paper-recessed)] font-semibold text-[var(--ink)] md:border-b-2 md:border-l-0 md:bg-transparent"
