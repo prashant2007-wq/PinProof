@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/PageShell";
+import { InteractiveReportView } from "@/components/report/InteractiveReportView";
 
 export const metadata: Metadata = {
   title: "Sample Report",
   description:
-    "Interactive sample neighbourhood report with fictional Sample Home data.",
+    "Interactive sample neighbourhood report for Sample Home A, B, and C with fictional data, evidence trails, and site-visit checklist.",
 };
 
 export default function ReportPage() {
-  return (
-    <PageShell
-      kicker="Sample data · Route shell"
-      title="Interactive Sample Report"
-      summary="Fictional neighbourhood evidence across seven questions: flooding, summer water, power outages, air quality, schools, night walkability, and future construction."
-      phaseNote="Phase 1 route shell. Interactive report, evidence thread, and confidence meter will be built in Phase 4."
-    />
-  );
+  return <InteractiveReportView />;
 }
