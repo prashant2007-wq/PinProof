@@ -7,6 +7,7 @@ PinProof is a concept prototype built with Next.js (App Router), TypeScript, and
 ## Pages
 
 - `/` — Scroll-story introduction ("Under the Brochure"), isometric neighbourhood illustration with pointer tilt, 7-layer peel sequence, seven questions, analysis, verified real-world examples, 8-step process, sample preview, and principles.
+- `/check` — Live location checker using Leaflet + OpenStreetMap tiles, Nominatim search, Overpass API counts and straight-line distances, Open-Meteo 8-point terrain elevation, 12-month rainfall, and modelled air quality, plus a monthly and 5-year cost calculator, 3-location comparison, and printable checklist.
 - `/report` — Interactive sample report for fictional **Sample Home A (Lakeside Block)**, **Sample Home B (Market Road)**, and **Sample Home C (New Sector)** with a clickable fictional pin map, seven expandable rows, evidence trails, confidence dots, and a printable site-visit checklist.
 - `/compare` — Side-by-side comparison of Sample Homes A, B, and C across all seven questions with small-multiple graphics and no overall winner.
 - `/method` — Rating definitions (`Good`, `Caution`, `Risk`, `Unknown`), the 3-independent-report threshold rule, planned public sources, and openly stated limits.
