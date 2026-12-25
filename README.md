@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PinProof (Working Name)
 
-## Getting Started
+**Know the neighbourhood before you buy the home: what is known, how sure we are, and what is still unknown.**
 
-First, run the development server:
+PinProof is a concept prototype built with Next.js (App Router), TypeScript, and Tailwind CSS. All neighbourhood report data in this prototype is fictional and visibly labelled **Sample data**. No live reports, accounts, databases, or payments exist.
+
+## Pages
+
+- `/` — Scroll-story introduction ("Under the Brochure"), isometric neighbourhood illustration with pointer tilt, 7-layer peel sequence, seven questions, analysis, verified real-world examples, 8-step process, sample preview, and principles.
+- `/report` — Interactive sample report for fictional **Sample Home A (Lakeside Block)**, **Sample Home B (Market Road)**, and **Sample Home C (New Sector)** with a clickable fictional pin map, seven expandable rows, evidence trails, confidence dots, and a printable site-visit checklist.
+- `/compare` — Side-by-side comparison of Sample Homes A, B, and C across all seven questions with small-multiple graphics and no overall winner.
+- `/method` — Rating definitions (`Good`, `Caution`, `Risk`, `Unknown`), the 3-independent-report threshold rule, planned public sources, and openly stated limits.
+- `/contribute` — Demo-only resident ground-truth form with a live `0 of 3 reports` threshold meter. Submits and stores nothing on a server.
+- `/about` — Problem statement, four-stage roadmap, and fair overview of others in this space.
+
+## Core Rules
+
+1. **No overall score:** Each of the seven neighbourhood questions is rated separately.
+2. **Honest Unknowns:** Water and power stay `Unknown` (hatched grey) with fewer than 3 independent resident reports.
+3. **Never colour alone:** Every rating pairs colour with an icon and word.
+4. **Reduced motion & mobile:** `prefers-reduced-motion` disables scroll/tilt animations; phones stack each peel layer graphic cleanly below its text.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To verify lint and production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+npm run start
+```
