@@ -312,29 +312,31 @@ export function CheckLocationView() {
               >
                 Search address or neighbourhood (press Enter or Search)
               </label>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <input
                   id="location-search"
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="e.g. Koramangala, Bengaluru or Bandra West, Mumbai"
-                  className="min-h-11 min-w-0 flex-1 rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)]"
+                  className="min-h-11 w-full rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] sm:min-w-0 sm:flex-1"
                 />
-                <button
-                  type="submit"
-                  disabled={searchLoading}
-                  className="inline-flex min-h-11 items-center rounded-[2px] bg-[var(--ink)] px-4 py-2 font-mono text-xs font-medium text-[var(--paper)] uppercase hover:bg-[var(--deep-green)] disabled:opacity-60"
-                >
-                  {searchLoading ? "Searching..." : "Search"}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleUseLocation}
-                  className="inline-flex min-h-11 items-center rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-xs font-medium text-[var(--ink)] uppercase hover:bg-[var(--paper-recessed)]"
-                >
-                  Use my location
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="submit"
+                    disabled={searchLoading}
+                    className="inline-flex min-h-11 items-center rounded-[2px] bg-[var(--ink)] px-4 py-2 font-mono text-xs font-medium text-[var(--paper)] uppercase hover:bg-[var(--deep-green)] disabled:opacity-60"
+                  >
+                    {searchLoading ? "Searching..." : "Search"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleUseLocation}
+                    className="inline-flex min-h-11 items-center rounded-[2px] border border-[var(--rule-strong)] bg-[var(--paper)] px-3 py-2 font-mono text-xs font-medium text-[var(--ink)] uppercase hover:bg-[var(--paper-recessed)]"
+                  >
+                    Use my location
+                  </button>
+                </div>
               </div>
 
               {searchError ? (
