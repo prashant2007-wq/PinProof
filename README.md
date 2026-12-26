@@ -155,7 +155,6 @@ Measured on production build (`npm run build && npm run start`) for `http://loca
 
 ```text
 PinProof/
-├── AGENTS.md
 ├── eslint.config.mjs
 ├── next.config.ts
 ├── package.json
